@@ -10,5 +10,24 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('reservations')]
 class Reservation extends Model
 {
-    
+    // Model Relationships
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function space()
+    {
+        return $this->belongsTo(Space::class);
+    }
+
+    public function reservationStatus()
+    {
+        return $this->belongsTo(ReservationStatus::class);
+    }
+
+    public function reservationLogs()
+    {
+        return $this->hasMany(ReservationLog::class);
+    }
 }

@@ -10,5 +10,9 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('roles')]
 class Role extends Model
 {
-    
+    // Model Relationships
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 }

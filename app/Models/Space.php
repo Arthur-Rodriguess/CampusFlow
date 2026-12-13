@@ -10,4 +10,9 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('spaces')]
 class Space extends Model
 {
+    // Model Relationships
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class);
+    }
 }
