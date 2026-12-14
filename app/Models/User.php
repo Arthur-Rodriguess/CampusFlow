@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role_id'])]
 #[Hidden(['password', 'remember_token'])]
 #[Table('users')]
 class User extends Authenticatable
@@ -39,7 +39,7 @@ class User extends Authenticatable
 
     public function reservation_logs()
     {
-        return $this->hasMany(Reservation::class);
+        return $this->hasMany(ReservationLog::class);
     }
 
     public function role()
