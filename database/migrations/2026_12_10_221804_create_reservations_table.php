@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('space_id');
-            $table->unsignedBigInteger('status_id');
+            $table->unsignedBigInteger('reservation_status_id');
             $table->dateTime('starts_at');
             $table->dateTime('ends_at');
             $table->integer('participants');
@@ -24,7 +24,7 @@ return new class extends Migration
 
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('space_id')->references('id')->on('spaces');
-            $table->foreign('status_id')->references('id')->on('reservation_statuses');
+            $table->foreign('reservation_status_id')->references('id')->on('reservation_statuses');
         });
     }
 
