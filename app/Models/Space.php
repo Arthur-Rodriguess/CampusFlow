@@ -6,10 +6,16 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'capacity', 'location'])]
+#[Fillable(['name', 'capacity', 'location', 'is_active'])]
 #[Table('spaces')]
 class Space extends Model
 {
+    protected function cast()
+    {
+        return [
+            'is_active' => 'boolean'
+        ];
+    }
     // Model Relationships
     public function reservations()
     {
