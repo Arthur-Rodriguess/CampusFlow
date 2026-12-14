@@ -5,13 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'description'])]
 #[Table('roles')]
 class Role extends Model
 {
     // Model Relationships
-    public function users()
+    public function users(): HasMany
     {
         return $this->hasMany(User::class);
     }
