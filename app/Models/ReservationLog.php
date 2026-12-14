@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['description'])]
+#[Fillable(['description', 'reservation_id', 'user_id'])]
 #[Table('reservation_logs')]
 class ReservationLog extends Model
 {
