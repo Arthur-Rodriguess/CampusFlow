@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Table('spaces')]
 class Space extends Model
 {
-    protected function cast()
+    protected function casts()
     {
         return [
             'is_active' => 'boolean'
