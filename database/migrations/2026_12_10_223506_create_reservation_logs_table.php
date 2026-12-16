@@ -18,8 +18,8 @@ return new class extends Migration
             $table->text('description');
             $table->timestamps();
 
-            $table->foreign('reservation_id')->references('id')->on('reservations');
-            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('reservation_id')->references('id')->on('reservations')->onDelete('cascade');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

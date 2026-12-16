@@ -22,9 +22,9 @@ return new class extends Migration
             $table->text('purpose');
             $table->timestamps();
 
-            $table->foreign('user_id')->references('id')->on('users');
-            $table->foreign('space_id')->references('id')->on('spaces');
-            $table->foreign('status_id')->references('id')->on('reservation_statuses');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('space_id')->references('id')->on('spaces')->onDelete('cascade');
+            $table->foreign('reservation_status_id')->references('id')->on('reservation_statuses')->onDelete('restrict');
         });
     }
 
