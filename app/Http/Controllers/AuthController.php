@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 
@@ -45,18 +46,14 @@ class AuthController extends Controller
             'password' => ['required', Password::min(8)->letters()->numbers()]
         ]);
 
-        $user = User::where('email', $data['email'])->first();
-
-        if (!$user) {
-            return redirect()->route('auth.showLogin');
+        if (Auth::attempt($data)) {
+            return back()
+                ->withErrors(['email' => 'E-mail ou senha inválidos'])
+                ->onlyInput('email');
         }
-
-        if (!Hash::check($data['password'], $user->password)) {
-            return redirect()->route('auth.showLogin');
-        }
-
-        $request->session()->put('user_id', $user->id);
         
-        return redirect()->route('auth.showLogin');
+        $request->session()->regenerate();
+
+        return redirect()->intended('/');
     }
 }
