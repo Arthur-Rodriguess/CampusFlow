@@ -9,7 +9,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <main class="container mt-5 border rounded p-3 w-50">
+    <header class="main-header">
+        <p class="header-title">CAMPUSFLOW</p>
+        <img class="header-icon" src="{{ asset('assets/campus-icon.png') }}">
+    </header>
+    <main class="main-content container mt-5 border rounded p-3 w-50">
         @yield('content')
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
